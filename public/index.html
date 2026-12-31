@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FrameFlow • Creative studio</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <aside>
+      <strong><b>◩</b> FrameFlow</strong>
+      <button id="new">＋　New chat</button>
+      <small>RECENT CHATS</small>
+      <nav></nav>
+      <button id="clear">Clear local history</button>
+    </aside>
+    <main>
+      <header>
+        <button id="menu" aria-label="Toggle history">☰</button
+        ><span>Creative studio</span><span id="mode">Connecting…</span>
+      </header>
+      <section id="thread" aria-live="polite"></section>
+      <footer>
+        <div id="notice" role="alert"></div>
+        <form id="composer">
+          <div id="reference"></div>
+          <input
+            hidden
+            type="url"
+            id="image"
+            placeholder="Paste a public HTTPS image URL"
+            aria-label="Reference image URL"
+          />
+          <textarea
+            id="prompt"
+            rows="2"
+            maxlength="3000"
+            required
+            aria-label="Creative prompt"
+            placeholder="Describe what you want to create…"
+          ></textarea>
+          <div class="row">
+            <button type="button" id="attach">＋ Image URL</button
+            ><button id="send" disabled>Send　↑</button>
+          </div>
+        </form>
+        <div id="hint"></div>
+      </footer>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

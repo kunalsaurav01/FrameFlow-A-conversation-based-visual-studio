@@ -1,0 +1,210 @@
+FRAMEFLOW    /    START HERE
+A first project in plain English for Windows 11
+
+LESSON 1    Get something on screen
+
+1. Right-click the ZIP file. Choose Extract All. Open the extracted folder.
+   Find package.json, server.js and Start-Windows.cmd together. That is the
+   project folder. Do not work from inside the compressed ZIP.
+2. Install Node.js 24 LTS from https://nodejs.org/ using the Windows installer.
+   Keep npm enabled in the installer. Close and reopen your terminal afterwards.
+   Node runs JavaScript on your computer. npm installs extra code a project uses.
+3. Double-click Start-Windows.cmd. This command file changes into the project
+   folder and runs the server. It does not install software. If you prefer to
+   type the commands yourself, use the alternative below.
+4. Leave the black window open. You should see Practice and an address.
+   Paste http://127.0.0.1:3000 into Chrome or Edge. This address means
+   "this computer, door number 3000". Only your own machine can connect.
+   A message about a missing .env file is normal on the first practice run.
+5. Choose "Choose a style". This fills the message box. Press Send.
+   Pick Dusk, then Continue. You should see a purple landscape.
+   Select Edit this and type "Change the lighting to warm sunrise".
+   Press Enter. You should see a warm sample. Refresh. Both should remain.
+6. Choose New chat. Click your previous title to return. On a phone-sized
+   window the menu button at the top opens history.
+7. To stop, click the terminal and press Ctrl+C. If Windows asks whether
+   to terminate the batch job, press Y and Enter.
+
+Practice has three locally drawn landscapes. It recognises a few words such
+as dusk and sunrise. It does not understand arbitrary requests, fetch URLs,
+produce a real AI image or spend credits. Do not present it as a live demo.
+
+ALTERNATIVE    Type the commands yourself
+
+Open the project folder in File Explorer. Click the address bar at the top,
+type cmd and press Enter. A Command Prompt opens in the correct directory.
+Type each line separately and press Enter. Do not type any quotation marks.
+
+  node -v
+  npm -v
+  dir
+  node server.js
+
+The first line should print v24 followed by more numbers. The second prints
+the npm version. Check that dir lists package.json. The last starts practice
+without loading .env. Stop with Ctrl+C before launching another server.
+For all later starts use npm start so Node reads your settings.
+
+LESSON 2    Connect the real AI
+
+1. Stop practice. Open Command Prompt in the project folder as above.
+   These commands need internet for installation but no paid key for tests.
+
+  npm ci
+  npm test
+
+   npm ci downloads the exact dependencies recorded in package-lock.json.
+   npm test should report 4 passing tests. The SDK test uses fake HTTP replies.
+2. Sign in at https://fal.ai/ and read the Agent quickstart linked in README.md.
+   Set a small testing budget. Check prices and account spending controls.
+   Add only credit you are comfortable using. Create a key with AGENT access.
+   Never put your key into chat, screenshots, the application prompt or Git.
+3. In Command Prompt, run the next two lines. If .env already exists, skip
+   the copy command so you do not overwrite your own settings.
+
+  copy .env.example .env
+  notepad .env
+
+4. In Notepad, replace practice with live. Paste your entire key after the
+   equals sign on the FAL_KEY line. Leave PORT alone. Example layout below.
+   The words YOUR_KEY_HERE must be replaced with your own key.
+
+  MODE=live
+  FAL_KEY=YOUR_KEY_HERE
+  PORT=3000
+
+   Save with Ctrl+S. Close Notepad. Do not rename the file .env.txt.
+5. Run the following in Command Prompt.
+
+  npm start
+
+6. Open http://127.0.0.1:3000 and refresh. Confirm the badge says Live.
+   The live history is separate. Each new generation or edit may cost money.
+
+LIVE ACCEPTANCE EXERCISE    Complete before submitting
+
+A. Send "Generate one square product photograph of a cobalt ceramic mug on
+   a pale wood desk in soft morning light." Answer questions if they appear.
+   Only approve an action you understand. Wait for the image. Check the
+   original opens and save a copy locally if you need it.
+B. Choose Edit this below that image. Type "Keep the mug and camera angle.
+   Change the desk to white marble." Send. Check that the edit makes sense.
+C. Refresh and reopen the conversation. Verify that both results appear.
+D. Optional. New chat > Image URL. Paste a public HTTPS link to an image you
+   have permission to use. Ask for a lighting change. Avoid private links.
+E. Optional. Check video cost first. Ask for a short silent video of a
+   landscape. Verify playback if the model returns a compatible file.
+F. Record what worked and what failed. Update README.md and WRITEUP.md with
+   your actual results. If any feature fails, fix it or disclose the limit.
+   Live success requires evidence of a real output, not just passing tests.
+
+LESSON 3    Understand the files
+
+Use VS Code > File > Open Folder and select this folder. Read in this order.
+Use Ctrl+F to search for the function names.
+
+public/index.html
+  HTML is the structure. The textarea holds your prompt. The form groups
+  the input and Send button. The thread section holds the results.
+public/style.css
+  CSS controls colour, spacing and layout. The rule starting with @media
+  changes the sidebar on small screens. Try changing #d1fc87 to #ffd791.
+  Save and refresh. Undo the experiment with Ctrl+Z, save and refresh.
+public/art.js
+  poster() draws shapes using SVG, a text format for vector pictures.
+  This is the entire source of the three practice illustrations.
+public/app.js
+  This JavaScript runs in the browser. init() asks the server which mode
+  is active. It loads earlier chats from localStorage, the browser's small
+  built-in storage area. select() chooses one chat. render() draws it.
+  The form's onsubmit collects the prompt. execute() sends a command and
+  waits for a reply. questions() builds choices. showMedia() draws results.
+server.js
+  This runs on your PC outside the browser. A server listens for requests.
+  GET / sends the HTML. GET /mode tells the page if spending is possible.
+  POST /agent sends a command to service.js. Only listed public files are
+  served. Your key remains on the server. Never put it in public/.
+service.js
+  buildInput() checks your prompt and builds the format fal expects.
+  createService() chooses between a real SDK client and local practice.
+  present() extracts text, status, pending questions and media from fal.
+  practice() imitates a small part of the workflow for learning.
+service.test.js
+  Automated checks compare actual behaviour with expected behaviour.
+  One test calls the real SDK code with a simulated network connection.
+package.json and package-lock.json
+  The first lists commands and dependencies. The second pins the full set
+  of installed versions. Keep both in Git. Exclude node_modules and .env.
+
+LESSON 4    Trace one message like an engineer
+
+Use practice mode. Press F12 in Chrome, choose Network, then Fetch/XHR.
+Send "golden sunrise". Click the first agent request. Look at Payload
+(the message you sent) and Response (the server's reply). Later requests
+say check. They read the same job instead of ordering another picture.
+
+A command is a JavaScript object sent as JSON, a text format for data.
+For example, the idea of a start command is to send an action and a prompt.
+The app also adds a unique key and the mode. A retry reuses the key so the
+provider can recognise the same operation. A new Send creates a new key.
+
+An SDK is a library of prepared functions for talking to another service.
+The three main calls live in service.js.
+  responses.create    Start a new task or a follow-up edit.
+  responses.retrieve  Ask what happened to a task already started.
+  responses.answer    Supply a requested answer to that same task.
+
+Think of a chat as a notebook. The conversation ID identifies the notebook.
+A response ID points to one task. An artifact ID points to one result.
+An input request ID points to a question about the task. A normal edit
+gets a new response ID. An answer keeps the current response ID.
+
+A function is a named set of instructions. async means it can wait for work.
+await pauses that function while the browser stays responsive. Polling means
+checking status periodically. The live app waits 2.5 seconds between reads.
+A snapshot contains the current state. Replacing the last result prevents
+repeated text. Only one request is active in the tab at a time.
+
+LESSON 5    Troubleshooting
+
+node is not recognised       Install Node 24 and reopen Command Prompt.
+npm.ps1 is blocked           Use Command Prompt or npm.cmd instead of npm.
+Cannot find package          Run npm ci in the folder containing package.json.
+EADDRINUSE                   Close the earlier server, or change PORT in .env
+                             to 3001 and open the new address printed at start.
+Page refuses connection      Keep the terminal open. Use 127.0.0.1, not localhost.
+Still in practice            Run dir /a and check .env exists. Use npm start.
+                             Restart the server and refresh after each change.
+401 or 403                   Check the complete key and AGENT permission.
+No media                     Check for a question, refusal, cost or text reply.
+Request interrupted          Check fal activity. Retry the same command if safe.
+                             A new generation may be billed again.
+Media no longer opens        Remote URLs can expire. Save important results early.
+History missing              Use the same port, browser profile and mode.
+Cannot fix an error          Copy the error message, hide keys and private URLs,
+                             and describe the last button or command you used.
+
+LESSON 6    Submit your own reviewed work
+
+Install Git from https://git-scm.com/ if needed. Create an empty public GitHub
+repository named frameflow-ai without a README. From the project folder run
+the following commands. Replace YOUR_USERNAME with your real GitHub username.
+
+  git init -b main
+  git add .
+  git status
+  git ls-files .env
+
+Stop if the last command prints .env or if you see secrets in staged files.
+The blank .env.example is safe to commit. Check the files, then run
+
+  git commit -m "Build FrameFlow creative agent"
+  git remote add origin https://github.com/YOUR_USERNAME/frameflow-ai.git
+  git push -u origin main
+
+If Git asks you to configure identity, follow its instructions with your own
+name and GitHub email. Sign in through GitHub when asked. Open your repository
+in an incognito window to confirm reviewers can access it. Include the repo
+and write-up links in your email to careers@email.gostudio.ai. Add a short
+real demonstration if available. Submit within five days of the original
+assignment email. Be ready to explain every feature you demonstrated.

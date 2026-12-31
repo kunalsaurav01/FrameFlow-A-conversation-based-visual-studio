@@ -1,0 +1,276 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  display: flex;
+  background: #111214;
+  color: #f7f6f0;
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+  height: 100dvh;
+}
+aside,
+main {
+  display: flex;
+  flex-direction: column;
+}
+aside {
+  width: 245px;
+  background: #191a1c;
+  border-right: 1px solid #303135;
+  padding: 24px 16px;
+  gap: 18px;
+}
+strong {
+  font-size: 21px;
+  letter-spacing: -1px;
+}
+b {
+  color: #d1fc87;
+  font-size: 26px;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 14px;
+  background: #292b2f;
+}
+button {
+  cursor: pointer;
+}
+button:hover {
+  filter: brightness(1.18);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+small,
+#hint,
+nav,
+#clear {
+  color: #aaaeb6;
+  font-size: 13px;
+}
+small {
+  letter-spacing: 1.5px;
+  font-size: 11px;
+  margin-top: 15px;
+}
+nav {
+  flex: 1;
+  overflow: auto;
+}
+nav button,
+#clear {
+  background: none;
+  text-align: left;
+  display: block;
+  width: 100%;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+nav button:hover,
+.active,
+#clear:hover {
+  background: #28292c;
+  color: white;
+}
+main {
+  min-width: 0;
+  flex: 1;
+}
+header,
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+header {
+  padding: 18px 4%;
+  border-bottom: 1px solid #232428;
+  color: #ccc;
+  font-size: 14px;
+}
+#mode {
+  border: 1px solid #45483e;
+  color: #d1fc87;
+  border-radius: 40px;
+  padding: 5px 12px;
+  font-size: 12px;
+}
+#thread {
+  overflow: auto;
+  flex: 1;
+  padding: 24px 5%;
+}
+article,
+footer,
+.welcome {
+  width: min(100%, 800px);
+  margin: auto;
+}
+.welcome {
+  padding: clamp(12px, 8vh, 108px) 0 20px;
+}
+h1 {
+  font-size: clamp(32px, 4vw, 54px);
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+  margin: 16px 0;
+}
+p {
+  color: #a7abb4;
+  margin: 8px 0 24px;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.gallery button {
+  padding: 0 0 12px;
+  overflow: hidden;
+  text-align: left;
+  background: #1f2023;
+  border: 1px solid #313237;
+}
+.gallery img {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+}
+.gallery span {
+  padding: 12px;
+}
+article {
+  overflow-wrap: anywhere;
+  padding-bottom: 22px;
+}
+.user {
+  margin: 0 0 20px auto;
+  width: fit-content;
+  max-width: 85%;
+  background: #26282c;
+  padding: 12px 18px;
+  border-radius: 18px 18px 3px 18px;
+  white-space: pre-wrap;
+}
+.reply {
+  white-space: pre-wrap;
+  margin: 8px 0;
+  color: #ddd;
+}
+.result {
+  width: min(100%, 560px);
+  max-height: 55vh;
+  object-fit: contain;
+  display: block;
+  border-radius: 16px;
+  margin: 16px 0;
+}
+article button,
+a {
+  margin: 6px 10px 6px 0;
+  font-size: 14px;
+}
+a,
+article small,
+#reference {
+  color: #cef499;
+}
+footer {
+  padding: 10px 20px 16px;
+  max-height: 48vh;
+  overflow: auto;
+}
+#composer {
+  border: 1px solid #404246;
+  background: #202124;
+  padding: 12px;
+  border-radius: 22px;
+}
+#composer:focus-within {
+  border-color: #939d81;
+}
+textarea {
+  width: 100%;
+  resize: none;
+  outline: none;
+  background: none;
+}
+#send,
+#new {
+  background: #d1fc87;
+  color: #19200c;
+  font-weight: 600;
+}
+#hint {
+  text-align: center;
+  margin-top: 8px;
+}
+#notice {
+  color: #ffbb94;
+}
+#image,
+input[type="text"] {
+  width: 100%;
+}
+label {
+  display: block;
+  margin: 10px 0;
+}
+fieldset {
+  border: 1px solid #414346;
+  border-radius: 12px;
+}
+#menu {
+  display: none;
+}
+@media (max-width: 760px) {
+  aside {
+    display: none;
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 2;
+    width: 75%;
+    box-shadow: 0 0 0 100vw #0008;
+  }
+  .open aside {
+    display: flex;
+  }
+  #menu {
+    display: block;
+  }
+  .gallery {
+    gap: 6px;
+  }
+  .gallery button {
+    font-size: 12px;
+    text-align: center;
+  }
+  .gallery span {
+    padding: 0;
+  }
+  footer {
+    padding: 8px;
+  }
+  header {
+    padding: 10px;
+    font-size: 12px;
+  }
+  .welcome {
+    padding-top: 12px;
+  }
+  #hint {
+    font-size: 11px;
+  }
+}
